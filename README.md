@@ -13,7 +13,7 @@ Lab 05 — โปรเจกต์ใหม่คนละ repo จาก BJT S
 - [x] Step 3–4 — `docs/design.md` ครบ FR/NFR/AC/Contract/Diagram และ approve โดย Khemchira แล้ว
 - [x] Step 5 — `src/jfet_model.py` + `src/main.py` (transfer) + `outputs/transfer_curve.png` — รันจริงแล้ว
 - [x] Step 6 — `src/self_bias.py` + Q-point / region / warning — รันจริงแล้ว (J4 / J-my / J5)
-- [x] Step 7 — `docs/validation.md` (8 cases: J1/J2/J3/J4/J5/J-my/J6 + input-change) + หลักฐานดิบ `docs/evidence/step7_runs.txt` — ตรวจด้วยตาของ PNG ยังเป็น NOT RUN โดยคุณ
+- [x] Step 7 — `docs/validation.md` (8 cases: J1/J2/J3/J4/J5/J-my/J6 + input-change) + หลักฐานดิบ `docs/evidence/step7_runs.txt` — ตรวจ PNG ด้วยตาโดย Khemchira แล้ว **PASS**
 - [x] Step 8 — README / docs / โค้ด / กราฟครบ พร้อม push + URL / SHA ส่ง Moodle
 
 > โค้ด solver และหลักฐานรันจริงครบแล้ว — ดูโครงสร้างและคำสั่งรันด้านล่างครับ
@@ -179,4 +179,4 @@ git status
 - รู้ว่าเป็น Physical Root เพราะตัดราก `8 mA` ที่ให้ `VGS=−8 V < VP` และเลือก `2 mA` ที่ `VGS=−2 V`
 - AC ที่ตรวจได้จากหลักฐาน: J1/J3 จาก `step7_runs.txt`, J4/J5 จาก `docs/validation.md` + PNG
 
-> หมายเหตุความจริง: การเปิด PNG ตรวจด้วยตายังเป็น **NOT RUN โดย AI** (โมเดลไม่รองรับ image input) — ให้คุณเปิดดูเองแล้วติ๊กใน `docs/validation.md` ก่อนส่งครับ
+> หมายเหตุความจริง: โมเดล AI ไม่รองรับ image input จึงไม่ได้เปิด PNG เอง แต่ Khemchira เปิดตรวจด้วยตาแล้ว **PASS** (บันทึกใน `docs/validation.md`) ✅
