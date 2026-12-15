@@ -162,18 +162,19 @@
 | Step | สิ่งที่ทำ | ไฟล์/หลักฐาน | สถานะตอนนี้ |
 |---|---|---|---|
 | 0 | repo ใหม่ (ไม่ใช้ repo BJT) + `git init -b main` | `jfet-analyzer` (clone แล้ว) | ✅ |
-| 1 | คิดโจทย์เองก่อน AI | `docs/ideas.md` (Section 1 = ของฉัน) | ✅ กำลังทำ |
+| 1 | คิดโจทย์เองก่อน AI | `docs/ideas.md` (Section 1 = ของฉัน) | ✅ |
 | 2 | อ่าน/วิจารณ์ AI แล้วตัดสินใจ | Section 2 ด้านบน | ✅ |
-| 3–4 | เขียน requirements/contract/architecture + approve เอง | `docs/design.md` | ⬜ รอ |
-| 5–6 | เขียน `src/jfet_model.py`, `src/self_bias.py`, CLI, plot | `src/`, `outputs/` | ⬜ รอ |
-| 7 | ทดสอบ J1/J3/J4/J-my/J5 + ตรวจกราฟด้วยตา | `docs/validation.md` | ⬜ รอ |
-| 8 | Push + ส่ง URL + Commit SHA ใน Moodle | GitHub `main` | ⬜ รอ |
+| 3–4 | เขียน requirements/contract/architecture + approve เอง | `docs/design.md` | ✅ |
+| 5–6 | เขียน `src/jfet_model.py`, `src/self_bias.py`, CLI, plot | `src/`, `outputs/` | ✅ |
+| 7 | ทดสอบ J1/J3/J4/J-my/J5 + ตรวจกราฟด้วยตา | `docs/validation.md` | ✅ (ตรวจกราฟโดย Khemchira) |
+| 8 | Push + ส่ง URL + Commit SHA ใน Moodle | GitHub `main` | ✅ พร้อมส่ง |
 
 ---
 
-## 4. สิ่งที่ฉันต้องทำต่อเอง (ไม่ให้ AI ตัดสินแทน)
+## 4. สิ่งที่ฉันทำเอง (ไม่ให้ AI ตัดสินแทน)
 
-- [ ] เติมเหตุผลในตาราง Section 1 ให้เป็นสำนวนของฉัน (โดยเฉพาะ `VDD=16 V`)
-- [ ] ตอบคำถาม 1–5 ใน Section 1 ให้เสร็จ **ก่อน** ให้ AI ช่วยเขียน `design.md`
-- [ ] เขียน `docs/design.md` แล้วเพิ่มบรรทัด `Design reviewed and approved by me: <ชื่อ> <วันที่>`
-- [ ] ตัดสินใจเรื่องกราฟ: เอา `ID–VGS + load line` (ตามที่โจทย์ขอ) และ是否合理จะเพิ่ม `ID–VDS` ภายหลัง
+- [x] เติมเหตุผล `VDD = 16 V` และ `RG = 1 MΩ` ในตาราง Section 1 ให้เป็นสำนวนของฉัน
+- [x] ตอบคำถาม 1–5 ใน Section 1 ให้เสร็จ **ก่อน** ให้ AI ช่วยเขียน `design.md` _(ข้อ 5 แก้เครื่องหมายเป็น `>=` ตามที่ฉันยืนยัน)_
+- [x] `docs/design.md` approve โดย **Khemchira** วันที่ **12 /15/2026**
+- [x] ตัดสินใจเรื่องกราฟ: เอา `ID–VGS + load line + Q-Point` (Step 2 Q1) — ไม่เพิ่ม `ID–VDS`
+- [ ] **ยังค้าง (ของฉันเอง):** เหตุผล 2 ช่องในตาราง — `RD/RS = 2 kΩ/1 kΩ` ทำไมแบ่งสัดส่วนนี้ และ `IDSS/VP = 8 mA/−4 V` เลือกมาจากไหน
