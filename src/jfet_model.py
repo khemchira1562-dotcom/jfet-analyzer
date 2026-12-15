@@ -116,6 +116,8 @@ def plot_transfer_curve(
     idss_mA: float,
     vp_V: float,
     mark_vgs_V: float | None = None,
+    load_rs_kohm: float | None = None,
+    q_point: tuple[float, float] | None = None,
 ) -> Path:
     """Save ID (mA) vs VGS (V) with units on both axes."""
     if not points:
@@ -137,6 +139,32 @@ def plot_transfer_curve(
             zorder=5,
             s=55,
             label=f"sample point ({mark_vgs_V:g} V, {marked.id_mA:.2f} mA)",
+        )
+
+    if load_rs_kohm is not None:
+        if load_rs_kohm <= 0:
+            raise ValueError("load_rs_kohm must be > 0 kOhm")
+        load_y = [-vgs / load_rs_kohm for vgs in xs]
+        ax.plot(
+            xs,
+            load_y,
+            color="#1d4ed8",
+            linestyle="--",
+            linewidth=2,
+            label=f"self-bias load ID = -VGS/RS (RS={load_rs_kohm:g} kOhm)",
+        )
+
+    if q_point is not None:
+        q_vgs, q_id = q_point
+        ax.scatter(
+            [q_vgs],
+            [q_id],
+            color="#b91c1c",
+            edgecolor="white",
+            linewidth=1.2,
+            zorder=6,
+            s=90,
+            label=f"Q-point ({q_vgs:g} V, {q_id:.2f} mA)",
         )
 
     ax.set_xlabel("VGS (V)")
