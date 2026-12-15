@@ -11,7 +11,8 @@ Lab 05 — โปรเจกต์ใหม่คนละ repo จาก BJT S
 - [x] Step 0 — สร้าง repo ใหม่บน GitHub และ clone มาทำงาน (คนละ repo จาก `BJT-DC-Bias-Web-App`)
 - [x] Step 1–2 — คิดโจทย์เองจาก `Scobe งาน.pdf` + รับ AI review แบบถามทีละข้อ (คุณเลือกเอง 2 ข้อ) → `docs/ideas.md`
 - [x] Step 3–4 — `docs/design.md` ครบ FR/NFR/AC/Contract/Diagram และ approve โดย Khemchira แล้ว
-- [ ] Step 5–6 — `src/jfet_model.py`, `src/self_bias.py`, CLI, `outputs/transfer_curve.png`
+- [x] Step 5 — `src/jfet_model.py` + `src/main.py` (transfer) + `outputs/transfer_curve.png` — รันจริงแล้ว
+- [ ] Step 6 — `src/self_bias.py` + Q-point / region / warning (ยังไม่เริ่ม)
 - [ ] Step 7 — `docs/validation.md` (J1, J3, J4, J-my, J5)
 - [ ] Step 8 — push + ส่ง URL / commit SHA ใน Moodle
 
@@ -33,9 +34,51 @@ jfet-analyzer/
 ใช้ **`mA`, `kΩ`, `V`** ตลอด → `ID(mA) × R(kΩ) = V` (ไม่ต้องแปลง 10⁻³)
 `VP` ต้อง `< 0`; ใช้ Shockley เฉพาะ `VP <= VGS <= 0`; `VGS < VP` = cutoff; `VGS > 0` = นอกสโคป (แจ้งเตือน)
 
-## คำสั่งรัน
+## คำสั่งรัน (Step 5 — Transfer)
 
-ยังไม่มีโค้ด — จะเพิ่มใน README นี้ตอน Step 5–6 พร้อมตัวอย่าง output จริง
+รันจาก root ของ repo:
+
+```powershell
+py src/main.py transfer --idss 8 --vp -4 --vgs 0
+py src/main.py transfer --idss 8 --vp -4 --vgs -2
+py src/main.py transfer --idss 8 --vp -4 --vgs -4
+py src/main.py transfer --idss 8 --vp -4 --vgs 0.5
+py src/main.py transfer --idss 6 --vp -4 --vgs -2
+py src/main.py curve --idss 8 --vp -4 --step 0.1 --out outputs/transfer_curve.png
+```
+
+### ผลที่รันได้จริง (Observed)
+
+```text
+IDSS=8 mA | VP=-4 V | VGS=0 V
+ID=8.0000 mA | status=valid
+note: Shockley applied inside VP <= VGS <= 0.
+
+IDSS=8 mA | VP=-4 V | VGS=-2 V
+ID=2.0000 mA | status=valid
+note: Shockley applied inside VP <= VGS <= 0.
+
+IDSS=8 mA | VP=-4 V | VGS=-4 V
+ID=0.0000 mA | status=cutoff
+note: VGS <= VP: JFET is at cutoff, ID is approximately 0 mA.
+
+IDSS=8 mA | VP=-4 V | VGS=0.5 V
+ID=0.0000 mA | status=invalid
+note: VGS > 0 V is outside Lab 5 scope; Shockley quadratic was NOT applied.
+
+IDSS=6 mA | VP=-4 V | VGS=-2 V
+ID=1.5000 mA | status=valid
+note: Shockley applied inside VP <= VGS <= 0.
+
+points=41 | VGS -4..0 V
+ID at VGS=0: 8.0000 mA
+sample at VGS=-2 V: ID=2.0000 mA (valid)
+saved: outputs\transfer_curve.png
+```
+
+การเปลี่ยน `IDSS` จาก `8 → 6 mA` ทำให้ `ID` ที่ `VGS=-2 V` เปลี่ยนจาก `2.0000 → 1.5000 mA` จริง (ตรวจตามที่อาจารย์ขอว่าปรับ input แล้วผลต้องเปลี่ยน)
+
+กราฟ `outputs/transfer_curve.png` มีแกน `VGS (V)` และ `ID (mA)`, 41 จุดตั้งแต่ `VP` ถึง `0 V`, และ mark จุดตัวอย่าง `(-2 V, 2 mA)` — เส้นโหลด self-bias จะเพิ่มใน Step 6 ตามที่คุณเลือกใน Step 2 Q1
 
 ## สภาพแวดล้อมที่ทดสอบ (จะอัปเดตตอนรันจริง)
 
