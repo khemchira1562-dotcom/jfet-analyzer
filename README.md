@@ -14,19 +14,30 @@ Lab 05 — โปรเจกต์ใหม่คนละ repo จาก BJT S
 - [x] Step 5 — `src/jfet_model.py` + `src/main.py` (transfer) + `outputs/transfer_curve.png` — รันจริงแล้ว
 - [x] Step 6 — `src/self_bias.py` + Q-point / region / warning — รันจริงแล้ว (J4 / J-my / J5)
 - [x] Step 7 — `docs/validation.md` (8 cases: J1/J2/J3/J4/J5/J-my/J6 + input-change) + หลักฐานดิบ `docs/evidence/step7_runs.txt` — ตรวจด้วยตาของ PNG ยังเป็น NOT RUN โดยคุณ
-- [ ] Step 8 — push + ส่ง URL / commit SHA ใน Moodle
+- [x] Step 8 — README / docs / โค้ด / กราฟครบ พร้อม push + URL / SHA ส่ง Moodle
 
-> โค้ด solver ยังไม่มีใน commit นี้ — commit นี้เป็น **แผน brainstorm** ก่อนลงมือเขียนโค้ดตามลำดับ Step ของใบงาน
+> โค้ด solver และหลักฐานรันจริงครบแล้ว — ดูโครงสร้างและคำสั่งรันด้านล่างครับ
 
 ## โครงสร้างที่วางไว้
 
 ```text
 jfet-analyzer/
-├─ README.md
+├─ README.md                  # คำสั่งรัน + ผลจริง + วิธีส่งงาน
+├─ .gitignore
+├─ src/
+│  ├─ jfet_model.py           # validate, Shockley, transfer curve, plot
+│  ├─ self_bias.py            # Q-point, physical root, region check
+│  └─ main.py                 # CLI: transfer / curve / bias
 ├─ docs/
-│  └─ ideas.md        # Before AI (ของฉัน) + AI Review + แผน
-├─ src/               # จะเพิ่ม jfet_model.py / self_bias.py
-└─ outputs/           # จะเพิ่ม transfer_curve.png
+│  ├─ ideas.md                # Before AI (ของฉัน) + AI Review + Step 2 log
+│  ├─ design.md               # FR/NFR/AC/Contract/Diagram + approve
+│  ├─ validation.md           # 8 cases + แทนค่าสมการด้วยมือ
+│  └─ evidence/
+│     └─ step7_runs.txt       # หลักฐานดิบจากการรันจริง
+└─ outputs/
+   ├─ transfer_curve.png      # หลัก: เส้น JFET + เส้นโหลด + Q-Point (J-my)
+   ├─ transfer_curve_j4.png   # J4 (VDD=15 V)
+   └─ transfer_curve_warning.png # J5 (VDD=6 V, Warning)
 ```
 
 ## ระบบหน่วยที่เลือก
@@ -117,12 +128,55 @@ Do NOT report this as a reliable Q-point.
 - `VDD=6 V` = J5 → แจ้ง **Warning** แทนการอ้าง Q-point ที่เชื่อถือได้ ✅
 - `outputs/transfer_curve.png` ตอนนี้มี **เส้น Shockley + เส้นโหลด `ID=−VGS/RS` + Q-Point** ตาม Step 2 Q1; กราฟ J4 และกรณี warning แยกไฟล์ไว้ใน `outputs/transfer_curve_j4.png` และ `outputs/transfer_curve_warning.png`
 
-## สภาพแวดล้อมที่ทดสอบ (จะอัปเดตตอนรันจริง)
+## ติดตั้ง / สภาพแวดล้อมที่ทดสอบจริง
 
-- Python 3.14.2 (`py --version` บนเครื่องนี้)
-- Windows (Git Bash / PowerShell)
-- dependency ที่จะใช้: Python standard library + `matplotlib` (สำหรับกราฟ) เท่านั้น
+```powershell
+py --version
+py -m pip install --user matplotlib
+py -c "import matplotlib; print(matplotlib.__version__)"
+```
+
+- Python **3.14.2** (`py --version` — บนเครื่องนี้คำสั่ง `python` เป็น Windows Store stub ให้ใช้ `py` แทน)
+- Windows (PowerShell) · Git **2.56.1.windows.1**
+- **matplotlib 3.11.2** ติดตั้งแล้ว ✅
+- dependency อื่น: Python standard library เท่านั้น (ไม่มี Flask / ngspice / Playwright / SciPy)
 
 ## Repo
 
 https://github.com/khemchira1562-dotcom/jfet-analyzer
+
+## ส่งงาน Moodle (Step 8)
+
+ส่ง 2 อย่างนี้ใน Moodle:
+
+1. **GitHub URL:** https://github.com/khemchira1562-dotcom/jfet-analyzer
+2. **Commit SHA สุดท้าย:** คัดจากคำสั่งใน root ของ repo:
+
+```powershell
+git rev-parse HEAD
+git status
+```
+
+`git status` ต้องขึ้น `working tree clean` และ `main...origin/main` ก่อนส่ง
+
+### Submission Checklist (ตรงตามใบงาน)
+
+| รายการ | อยู่ที่ |
+|---|---|
+| New Git repository + README | repo นี้ + `README.md` |
+| `docs/ideas.md` (Student idea → AI review) | `docs/ideas.md` |
+| `docs/design.md` + Architecture Diagram | `docs/design.md` (Mermaid) |
+| Working Transfer Model + Self-Bias PoC | `src/jfet_model.py`, `src/self_bias.py`, `src/main.py` |
+| Transfer Curve มีแกนและหน่วยครบ | `outputs/transfer_curve.png` |
+| `docs/validation.md` ≥4 cases | 8 cases + หลักฐานดิบ |
+| GitHub URL + Commit SHA | ส่งใน Moodle ตามด้านบน |
+
+### ทบทวนตัวเองก่อนส่ง (จากใบงาน)
+
+- สิ่งที่คิดเองก่อน AI: โจทย์ `VDD=16 V` + เหตุผลใน `docs/ideas.md` → `Before AI`
+- ฟังก์ชันที่รับพารามิเตอร์ JFET: `shockley_id_mA()` รับ `IDSS, VP, VGS` คืน `ID/mA`; `solve_self_bias()` รับ `VDD, RD, RS, IDSS, VP` คืน Q-point + status
+- ใช้ Shockley ไม่ได้ทุกสภาวะเพราะต้องอยู่ใน `VP <= VGS <= 0` และ `VDS >= VGS−VP`
+- รู้ว่าเป็น Physical Root เพราะตัดราก `8 mA` ที่ให้ `VGS=−8 V < VP` และเลือก `2 mA` ที่ `VGS=−2 V`
+- AC ที่ตรวจได้จากหลักฐาน: J1/J3 จาก `step7_runs.txt`, J4/J5 จาก `docs/validation.md` + PNG
+
+> หมายเหตุความจริง: การเปิด PNG ตรวจด้วยตายังเป็น **NOT RUN โดย AI** (โมเดลไม่รองรับ image input) — ให้คุณเปิดดูเองแล้วติ๊กใน `docs/validation.md` ก่อนส่งครับ
