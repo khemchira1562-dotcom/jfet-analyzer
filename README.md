@@ -10,7 +10,7 @@ Lab 05 — โปรเจกต์ใหม่คนละ repo จาก BJT S
 
 - [x] Step 0 — สร้าง repo ใหม่บน GitHub และ clone มาทำงาน (คนละ repo จาก `BJT-DC-Bias-Web-App`)
 - [x] Step 1–2 — คิดโจทย์เองจาก `Scobe งาน.pdf` + รับ AI review แบบถามทีละข้อ (คุณเลือกเอง 2 ข้อ) → `docs/ideas.md`
-- [ ] Step 3–4 — `docs/design.md` (requirements / contract / architecture + ต้อง approve เอง)
+- [~] Step 3–4 — ร่าง `docs/design.md` แล้ว (FR/NFR/AC/Contract/Diagram ครบ) **รอคุณเติม `Design reviewed and approved by me` เองก่อน Step 5**
 - [ ] Step 5–6 — `src/jfet_model.py`, `src/self_bias.py`, CLI, `outputs/transfer_curve.png`
 - [ ] Step 7 — `docs/validation.md` (J1, J3, J4, J-my, J5)
 - [ ] Step 8 — push + ส่ง URL / commit SHA ใน Moodle
