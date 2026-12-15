@@ -13,7 +13,7 @@ Lab 05 — โปรเจกต์ใหม่คนละ repo จาก BJT S
 - [x] Step 3–4 — `docs/design.md` ครบ FR/NFR/AC/Contract/Diagram และ approve โดย Khemchira แล้ว
 - [x] Step 5 — `src/jfet_model.py` + `src/main.py` (transfer) + `outputs/transfer_curve.png` — รันจริงแล้ว
 - [x] Step 6 — `src/self_bias.py` + Q-point / region / warning — รันจริงแล้ว (J4 / J-my / J5)
-- [ ] Step 7 — `docs/validation.md` (J1, J3, J4, J-my, J5)
+- [x] Step 7 — `docs/validation.md` (8 cases: J1/J2/J3/J4/J5/J-my/J6 + input-change) + หลักฐานดิบ `docs/evidence/step7_runs.txt` — ตรวจด้วยตาของ PNG ยังเป็น NOT RUN โดยคุณ
 - [ ] Step 8 — push + ส่ง URL / commit SHA ใน Moodle
 
 > โค้ด solver ยังไม่มีใน commit นี้ — commit นี้เป็น **แผน brainstorm** ก่อนลงมือเขียนโค้ดตามลำดับ Step ของใบงาน
