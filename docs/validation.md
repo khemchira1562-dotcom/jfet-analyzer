@@ -101,3 +101,18 @@ V_{DS} = 9.00 \ge V_{GS}-V_P = -2-(-4) = 2.00\ \text{V} \; \checkmark
 - [x] เปิด PNG ตรวจด้วยตาโดย Khemchira → **PASS** (ถูกต้อง สมบูรณ์)
 - [ ] เติมเหตุผล 4 ช่องใน `docs/ideas.md` + คำตอบ 5 ข้อ (ส่วนตัวของคุณ)
 - [ ] Commit/Push รอบสุดท้าย + คัด SHA ส่ง Moodle
+
+## 5. Recheck (ตรวจซ้ำ J1–J6 ตามสมการ/logic เดียวกับ src)
+
+ตรวจซ้ำด้วยสูตร Shockley และสมการ self-bias (logic เดียวกับ `src/jfet_model.py` และ `src/self_bias.py`) บนเครื่อง local:
+
+| Case | สมการ/อินพุต | ผลที่คำนวณได้ (Observed) | ผลเทียบสมการ | สรุป |
+|---|---|---|---|---|
+| J1 | IDSS=8, VP=-4, VGS=0 -> ID=IDSS(1-VGS/VP)^2 = 8(1-0)^2 | ID=8.0000 mA, status=valid | ID=8.0000 mA | PASS |
+| J2 | IDSS=8, VP=-4, VGS=-4 (=VP) -> cutoff (VGS<=VP) | ID=0.0000 mA, status=cutoff | ID~0 (cutoff) | PASS |
+| J3 | IDSS=8, VP=-4, VGS=-2 -> 8(1-(-2/-4))^2 = 8(0.5)^2 | ID=2.0000 mA, status=valid | ID=2.0000 mA | PASS |
+| J4 | VDD=15,RD=2,RS=1,IDSS=8,VP=-4 -> roots จากสมการกำลังสอง | roots=2.0000,8.0000 mA; IDQ=2.0000 mA, VGSQ=-2.0000 V, VDSQ=9.0000 V, saturation-valid | IDQ=2,VGSQ=-2,VDSQ=9, saturation | PASS |
+| J5 | เหมือน J4 แต่ VDD=6 | roots=2.0000,8.0000 mA; IDQ=2.0000 mA, VGSQ=-2.0000 V, VDSQ=0.0000 V, model-not-applicable; WARNING: VDS 0.00 V < VGS-VP 2.00 V: Warning / Model not applicable | VDS=0 < VGS-VP=2 -> Warning | PASS |
+| J6 | IDSS=8, VP=-4, VGS=+0.5 (>0) -> นอกขอบเขตโมเดล | ID=0.0000 mA, status=invalid (ไม่ใช้สมการ Shockley ต่อ) | invalid / model limit | PASS |
+
+สรุป J1–J6: ผลคำนวณตรงกับสมการทุกเคส (PASS ทั้งหมด) และ J5 ให้ Warning/Model not applicable ถูกต้อง (ไม่ฟันธง Q-point).
